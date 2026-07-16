@@ -1,8 +1,20 @@
 # QuestLine
 
-Personal productivity dashboard powered by your Obsidian vault.
+Personal productivity dashboard powered by your Obsidian vault, styled as a retro 8-bit game.
+
+## Features
+
+- **Focus timer** — Pomodoro-style work/break sessions with an animated pixel sprite that reacts
+  to timer state (idle, working, celebrating on session completion)
+- **Task list** — roadmap tasks pulled straight from your Obsidian vault, with two-way sync
+  (checking a task off in the UI writes back to the markdown file)
+- **Progress tracker** — per-roadmap completion bars
+- **Mini calendar** — mark and track days
+- **Quote widget** — rotating tech/programming quotes
 
 ## Quick Start
+
+### Backend (API)
 
 ```bash
 # 1. Clone/copy to your machine
@@ -24,6 +36,17 @@ uvicorn backend.main:app --reload
 # API docs available at http://localhost:8000/docs
 ```
 
+### Frontend (dashboard UI)
+
+```bash
+cd frontend
+npm install
+npm run dev
+
+# Dashboard available at http://localhost:5173
+# Requires the backend API running (see above) for data to load
+```
+
 ## API Endpoints
 
 | Method | Endpoint | Description |
@@ -39,7 +62,11 @@ uvicorn backend.main:app --reload
 
 ## Architecture
 
-- **Vault parser** reads `~/second-brain/Roadmaps/*.md` on every request (no caching yet — fine for 13 files)
-- **Two-way sync**: toggling a task writes `[x]`/`[ ]` back to the markdown file
-- **SQLite** stores calendar marks and pomodoro session history
-- **Quotes** proxied from ZenQuotes API with local fallback
+- **Backend**: FastAPI (`backend/`)
+  - **Vault parser** reads `~/second-brain/Roadmaps/*.md` on every request (no caching yet — fine for 13 files)
+  - **Two-way sync**: toggling a task writes `[x]`/`[ ]` back to the markdown file
+  - **SQLite** stores calendar marks and pomodoro session history
+  - **Quotes** proxied from ZenQuotes API with local fallback
+- **Frontend**: React + Vite (`frontend/`)
+  - Retro 8-bit UI — shared pixel theme/palette in `frontend/src/theme.js`
+  - Talks to the backend over the endpoints listed above (`frontend/src/api.js`)
