@@ -1,0 +1,13 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Node
+frontend/node_modules/
+
+# Local data
+backend/data/*.db
+
+# Claude Code local settings
+.claude/settings.local.json
