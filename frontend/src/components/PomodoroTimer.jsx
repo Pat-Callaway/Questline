@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import PixelBox from "./PixelBox";
+import PixelSprite from "./PixelSprite";
 import { C, PX, pixBtn } from "../theme";
 
 const pad = (n) => String(n).padStart(2, "0");
@@ -12,13 +13,18 @@ export default function PomodoroTimer() {
   const [isBreak, setIsBreak] = useState(false);
   const [sessions, setSessions] = useState(0);
   const [blink, setBlink] = useState(true);
+  const [celebrating, setCelebrating] = useState(false);
 
   const total = isBreak ? BREAK : WORK;
 
   useEffect(() => {
     if (!isRunning) return;
     if (secondsLeft <= 0) {
-      if (!isBreak) setSessions((s) => s + 1);
+      if (!isBreak) {
+        setSessions((s) => s + 1);
+        setCelebrating(true);
+        setTimeout(() => setCelebrating(false), 3000);
+      }
       setIsBreak((b) => !b);
       setSecondsLeft(isBreak ? WORK : BREAK);
       setIsRunning(false);
@@ -37,6 +43,7 @@ export default function PomodoroTimer() {
   const secs = secondsLeft % 60;
   const hearts = 4;
   const filledHearts = Math.ceil((secondsLeft / total) * hearts);
+  const spriteState = celebrating ? "celebrate" : isRunning ? "working" : "idle";
 
   return (
     <PixelBox
@@ -52,6 +59,8 @@ export default function PomodoroTimer() {
             </span>
           ))}
         </div>
+
+        <PixelSprite state={spriteState} />
 
         <div style={{
           fontFamily: PX, fontSize: 32, color: isBreak ? C.green : C.yellow,
